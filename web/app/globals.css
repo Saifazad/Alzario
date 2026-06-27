@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ============================================================
+   ALZARIO INFRASTRUCTURE — Design System
+   Modern minimal · Black / White / Gold · editorial
+   ============================================================ */
+
+@theme {
+  /* Palette */
+  --color-ink: #0b0b0c;
+  --color-ink-soft: #18181b;
+  --color-ink-muted: #6b6a66;
+  --color-paper: #ffffff;
+  --color-paper-2: #f7f6f3;
+  --color-paper-3: #efece6;
+  --color-line: #e6e3dc;
+  --color-gold: #bb9645;
+  --color-gold-soft: #d8c089;
+  --color-gold-deep: #8c6f2e;
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Radius */
+  --radius-xl2: 1.25rem;
+
+  /* Easing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: #fff;
+}
+
+/* Display headings */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Layout helpers */
+.container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x { padding-inline: 2rem; }
+}
+
+.section {
+  padding-block: 5rem;
+}
+@media (min-width: 768px) {
+  .section { padding-block: 7rem; }
+}
+
+/* Eyebrow / kicker */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-deep);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+/* Gold underline accent for headings */
+.accent-rule {
+  width: 3.5rem;
+  height: 3px;
+  background: var(--color-gold);
+  border-radius: 2px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  transition: all 0.3s var(--ease-out-expo);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--color-gold-deep);
+  transform: translateY(-2px);
+}
+.btn-gold {
+  background: var(--color-gold);
+  color: #fff;
+}
+.btn-gold:hover {
+  background: var(--color-gold-deep);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
+}
+.btn-ghost-light {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+}
+.btn-ghost-light:hover {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+/* Cards */
+.card-hover {
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.25);
+}
+
+/* Image zoom on hover */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 0.7s var(--ease-out-expo); }
+.img-zoom:hover img { transform: scale(1.06); }
+
+/* Thin scrollbar for admin/menus */
+.thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: #d8d5cd; border-radius: 8px; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 28s linear infinite; }
+
+/* Prose-ish body for long text */
+.rich p { margin-bottom: 1rem; line-height: 1.8; color: var(--color-ink-soft); }
